@@ -34,7 +34,7 @@ An 8-bit Arithmetic Logic Unit (ALU) designed and verified in Verilog HDL, suppo
 
 ## File Structure
 src/alu_8bit.sv - All design modules (full_adder, addsub_8bit, logic_unit, shift_unit, alu_8bit)
-testbench/tb_alu_8bit.sv - Testbench with edge-case coverage
+src/testbench/tb_alu_8bit.sv - Testbench with edge-case coverage
 
 ## How to Run
 1. Open [EDA Playground](https://www.edaplayground.com/)
