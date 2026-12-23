@@ -74,12 +74,16 @@ module alu_8bit(
     wire [7:0] sum_out, and_out, or_out, xor_out, not_out, shl_out, shr_out;
     wire [7:0] B_inv;
     wire sub_cout;
+    wire is_addsub;
+    wire addsub_overflow;
 
     addsub_8bit u_addsub(.A(A), .B(B), .sub(Opcode[0]), .Sum(sum_out), .Cout(sub_cout));
     logic_unit  u_logic(.A(A), .B(B), .and_out(and_out), .or_out(or_out), .xor_out(xor_out), .not_out(not_out));
     shift_unit  u_shift(.A(A), .shl_out(shl_out), .shr_out(shr_out));
 
     assign B_inv = B ^ {8{Opcode[0]}};
+    assign is_addsub = (Opcode == 3'b000) || (Opcode == 3'b001);
+    assign addsub_overflow = (A[7] == B_inv[7]) && (Result[7] != A[7]);
 
     always @(*) begin
         case(Opcode)
@@ -96,8 +100,8 @@ module alu_8bit(
     end
 
     assign Zero     = (Result == 8'b0);
-    assign Cout     = sub_cout;
+    assign Cout     = is_addsub ? sub_cout : 1'b0;
     assign Negative = Result[7];
-    assign Overflow = (A[7] == B_inv[7]) && (Result[7] != A[7]);
+    assign Overflow = is_addsub ? addsub_overflow : 1'b0;
 
 endmodule
